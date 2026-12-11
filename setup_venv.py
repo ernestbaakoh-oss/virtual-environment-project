@@ -21,6 +21,11 @@ def main() -> None:
         cwd=PROJECT_DIR,
         check=True,
     )
+    subprocess.run(
+        [str(python), "-m", "pip", "install", "-r", str(PROJECT_DIR / "requirements.txt")],
+        cwd=PROJECT_DIR,
+        check=True,
+    )
     subprocess.run([str(python), "main.py"], cwd=PROJECT_DIR, check=True)
 
 

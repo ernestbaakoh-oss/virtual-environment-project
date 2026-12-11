@@ -6,7 +6,7 @@ Run:
 python setup_venv.py
 ```
 
-The script creates `.venv`, upgrades pip, and runs `main.py`.
+The script creates `.venv`, upgrades pip, installs dependencies from `requirements.txt`, and runs `main.py`.
 
 ## Install and run
 
