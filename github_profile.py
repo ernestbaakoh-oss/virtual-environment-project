@@ -23,15 +23,15 @@ repos_response = requests.get(
     timeout=10,
 )
 repos_response.raise_for_status()
+repositories = repos_response.json()
 
 print("\nRecently updated repositories:")
-for repo in repos_response.json():
-    print(f"- {repo['name']}")
+for repo in repositories:
+    language = repo.get("language") or "Unknown"
+    print(f"- {repo['name']} | {repo['stargazers_count']} stars | {language}")
 
 with open("github_profile.json", "w", encoding="utf-8") as file:
     json.dump(profile, file, indent=2)
-
-repositories = repos_response.json()
 
 with open("repositories.json", "w", encoding="utf-8") as file:
     json.dump(repositories, file, indent=2)
